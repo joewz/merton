@@ -1,6 +1,6 @@
 // The slice of three.js this site uses. To rebuild vendor/three.min.js:
 //   npm i three@0.188.0 esbuild
-//   npx esbuild vendor/three.entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=vendor/three.min.js
+//   npx esbuild tools/three.entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=public/vendor/three.min.js
 export {
   AdditiveBlending, BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CircleGeometry, ConeGeometry, CustomBlending,
   CylinderGeometry, DoubleSide, Euler, GLSL3, Group, HalfFloatType, IcosahedronGeometry, InstancedBufferAttribute, InstancedMesh,
