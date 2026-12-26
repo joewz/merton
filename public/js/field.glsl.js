@@ -5,7 +5,6 @@ uniform int uA,uB;
 uniform mat4 uVP;
 uniform vec2 uShift,uPtr,uPulseAt;
 uniform vec3 uC1,uC2;
-uniform float uN;
 out vec4 vCol;
 out float vSoft;
 const float TAU=6.2831853;
