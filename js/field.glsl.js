@@ -4,7 +4,6 @@ uniform float uT,uMix,uIntro,uDpr,uH,uAspect,uFocal,uBokeh,uAlpha,uSide,uPulse,u
 uniform int uA,uB;
 uniform mat4 uVP;
 uniform vec2 uShift,uPtr,uPulseAt;
-uniform float uPart[6];
 uniform vec3 uC1,uC2;
 uniform float uN;
 out vec4 vCol;
@@ -18,7 +17,7 @@ vec4 q,r; float gA,gS;
 
 // 0. Swarm: nested orbits whose tilt precesses ring by ring
 vec4 swarm(){
-  if(r.w<.10){float a=q.x*TAU+uT*.2,z=q.y*2.-1.;return vec4(vec3(cos(a)*sqrt(1.-z*z),z,sin(a)*sqrt(1.-z*z))*(.42+.05*sin(a*5.+z*9.+uT)),1.);}
+  if(r.w<.10){float a=q.x*TAU+uT*.2,z=(floor(q.y*22.)+.5)/11.-1.;return vec4(vec3(cos(a)*sqrt(1.-z*z),z,sin(a)*sqrt(1.-z*z))*.44,1.);}
   if(r.w<.16){vec3 d=normalize(q.xyz-.5+1e-4);gA=.5;return vec4(d*(4.+r.x*9.),.25);}
   float k=floor(q.x*72.)/72.;
   float R=mix(.8,3.5,pow(k,.85));
@@ -39,7 +38,7 @@ vec4 binary(){
     if(r.x<.3){float b=q.y*TAU-uT*.3;float R=1.42+floor(r.y*7.)*.075;p=vec3(cos(b)*R,0.,sin(b)*R);p.xy*=rot(.42);}
   }else{      // assets: stacked strata
     z=(floor(q.x*30.)+.5)/15.-1.; a+=uT*.12*(1.+z);
-    p=vec3(cos(a)*sqrt(1.-z*z),z,sin(a)*sqrt(1.-z*z))*(1.18+.09*wav(vec2(a*2.,z*5.+uT*.3)));
+    p=vec3(cos(a)*sqrt(1.-z*z),z,sin(a)*sqrt(1.-z*z))*(1.18+.03*wav(vec2(a*2.,z*5.+uT*.3)));
     p.xy*=rot(-.3);
   }
   p*=grow; p+=mix(vec3(s*2.05,0.,0.),vec3(0.,-s*2.38,0.),uPortrait);
@@ -47,25 +46,7 @@ vec4 binary(){
   gA=.8;
   return vec4(p,s<0.?.04:.96);
 }
-// 2. Concert hall: tiers of players around one conductor
-vec4 hall(){
-  if(r.w<.03){gA=1.6;float a=q.x*TAU+q.y*9.-uT;float R=.1*pow(r.x,2.5);return vec4(cos(a)*R,q.y*q.y*6.-.1,sin(a)*R,1.);}
-  if(r.w<.07){gA=.4;return vec4((q.xyz-.5)*vec3(16.,7.,14.)+vec3(0.,2.,0.),.2);}
-  float row=floor(sqrt(q.x*.97+.03)*30.); float R=1.+row*.17;
-  float seats=floor(R*42.); float u=(floor(q.y*seats)+.5)/seats;
-  float sec=floor(u*6.); float inS=abs(fract(u*6.)-.5);
-  float a=mix(-.16,3.3016,u);
-  int si=int(clamp(sec,0.,5.)); float f=uPart[si];
-  float w=pow(.5+.5*sin(R*3.4-uT*1.7+sec*.9),3.);
-  float h=.05+w*.13+f*(.22+.3*pow(.5+.5*sin(R*5.-uT*3.+u*50.),2.));
-  if(inS>.46)h*=.1;
-  vec3 p=vec3(cos(a)*R,row*.085+q.z*h,-sin(a)*R);
-  p.xz+=(r.xy-.5)*.02;
-  float any=max(max(max(uPart[0],uPart[1]),max(uPart[2],uPart[3])),max(uPart[4],uPart[5]));
-  gA=mix(.5+w*.5,.22+w*.14,any)+f*.95; gS=1.+f*.35;
-  return vec4(p,f*.95+(1.-any)*w*.35);
-}
-// 3. Tunnel: work in transit
+// 2. Tunnel: work in transit
 vec4 tunnel(){
   float lane=floor(q.x*90.),a=lane/90.*TAU; float sp=.5+fract(lane*.618)*1.;
   float z=fract(q.y+uT*.022*sp);
@@ -74,7 +55,7 @@ vec4 tunnel(){
   gA=(.3+run*1.5)*smoothstep(1.,.93,z)*smoothstep(0.,.12,z);
   return vec4(cos(a)*R+r.y*.01,sin(a)*R,mix(-34.,9.,z),run*(fract(lane*.37)>.72?1.:.15));
 }
-// 4. Terrain: a market drawn as mountain ranges
+// 3. Terrain: a market drawn as mountain ranges
 vec4 terrain(){
   float n=64.; float zi=floor(q.y*n); float x=(q.x-.5)*mix(34.,15.,q.y);
   float z=(zi+fract(uT*.22))/n; float wz=zi-floor(uT*.22); 
@@ -85,7 +66,7 @@ vec4 terrain(){
   gA=(r.x<.22?.35*(1.-r.y):.95)*smoothstep(0.,.05,z)*smoothstep(1.,.95,z);
   return vec4(x,y-drop,mix(-22.,7.,z),smoothstep(.4,1.4,y));
 }
-// 5. Lattice: exact, checkable structure
+// 4. Lattice: exact, checkable structure
 vec4 lattice(){
   float n=6.,L=8.; vec3 g=(floor(q.xyz*n)+.5)/n-.5; float ax=floor(r.x*3.); float l=r.y-.5;
   vec3 p=ax<.5?vec3(l,g.yz):ax<1.5?vec3(g.x,l,g.z):vec3(g.xy,l);
@@ -95,7 +76,7 @@ vec4 lattice(){
   gA=.55+node*.9+run*1.2; gS=1.+node*.9+run*.6;
   return vec4(p,run);
 }
-// 6. The mark: a monumental M
+// 5. The mark: a monumental M
 vec4 mark(){
   if(r.w<.17){float a=q.x*TAU+uT*.05,R=3.3+pow(q.y,1.6)*9.;gA=.5;return vec4(cos(a)*R,-1.35+(r.x-.5)*.03+.05*sin(R*4.-uT),sin(a)*R,.1+.6*step(.96,r.y));}
   float w=.5,h=1.3; vec2 p; float v=q.y; float e=(floor(q.x*16.)+.5)/16.-.5;
@@ -110,8 +91,8 @@ vec4 mark(){
 }
 vec4 shape(int i){
   gA=1.;gS=1.;
-  if(i==0)return swarm(); if(i==1)return binary(); if(i==2)return hall(); if(i==3)return tunnel();
-  if(i==4)return terrain(); if(i==5)return lattice(); return mark();
+  if(i==0)return swarm(); if(i==1)return binary(); if(i==2)return tunnel();
+  if(i==3)return terrain(); if(i==4)return lattice(); return mark();
 }
 void main(){
   st=uint(gl_VertexID)*1973u+9277u; rnd();

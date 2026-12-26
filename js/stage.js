@@ -11,7 +11,7 @@ export function start(canvas) {
 
   let count = small ? 90000 : 240000, scale = 1, worldScale = 1;
   let s = -1, hero = -1, t = 14, intro = reduced ? 1 : 0, last = 0, slow = .012, warm = 0, side = 0, pulse = 99, pulseAt = [0, 0];
-  const ptr = [9, 9], aim = [9, 9], look = [0, 0], parts = [0, 0, 0, 0, 0, 0], progress = state.progress.map(() => 0);
+  const ptr = [9, 9], aim = [9, 9], look = [0, 0], progress = state.progress.map(() => 0);
   const ndc = e => [e.clientX / state.vw * 2 - 1, 1 - e.clientY / state.vh * 2];
   addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const n = ndc(e); if (aim[0] > 5) { ptr[0] = n[0]; ptr[1] = n[1]; } aim[0] = n[0]; aim[1] = n[1]; }, { passive: true });
   document.addEventListener('pointerleave', () => { aim[0] = ptr[0] = 9; });
@@ -35,7 +35,6 @@ export function start(canvas) {
     state.progress.forEach((p, i) => progress[i] = lerp(progress[i], p, k));
     for (const i of [0, 1]) { ptr[i] = lerp(ptr[i], aim[i], kp); look[i] = lerp(look[i], aim[0] > 5 || state.paused ? 0 : aim[i], k * .4); }
     side = lerp(side, state.side, k);
-    for (let i = 0; i < 6; i++) parts[i] = lerp(parts[i], state.inStage && i === state.part ? 1 : 0, k);
 
     const dpr = Math.min(devicePixelRatio || 1, small ? 1.6 : hero < .995 ? 1.45 : 1.75) * (hero < .995 ? worldScale : scale);
     const W = Math.round(canvas.clientWidth * dpr), H = Math.round(canvas.clientHeight * dpr);
@@ -43,7 +42,7 @@ export function start(canvas) {
     renderer.setRenderTarget(null); renderer.clear();
 
     const open = ease(clamp((hero - .10) / .5)), hole = hero < 1 ? world.aim(hero, intro, look, W, H) : null;
-    if (open > 0) field.render(renderer, { s, progress, t, W, H, dpr, count, intro: lerp(.55, 1, clamp((hero - .1) / .8)), hole, through: ease(clamp((hero - .55) / .45)), look, ptr, pulse, pulseAt, side, parts, leaving: state.leaving });
+    if (open > 0) field.render(renderer, { s, progress, t, W, H, dpr, count, intro: lerp(.55, 1, clamp((hero - .1) / .8)), hole, through: ease(clamp((hero - .55) / .45)), look, ptr, pulse, pulseAt, side, leaving: state.leaving });
     if (hero < 1) world.render(hero, t, pulse, W, H, open);
   }
   requestAnimationFrame(frame);

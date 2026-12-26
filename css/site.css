@@ -18,6 +18,7 @@
   transition:--bg .7s linear,--ink .35s linear .15s,--muted .35s linear .15s,--line .7s linear,--accent .35s linear .15s;
 }
 :root[data-theme=gold]{--bg:#e4b04a;--ink:#171003;--muted:#46340a;--line:#b98a2c;--accent:#171003}
+:root[data-theme=aqua]{--bg:#8ad1cf;--ink:#03181a;--muted:#0f3a3d;--line:#5fabaa;--accent:#03181a}
 :root[data-theme=ice] {--bg:#dbe7ec;--ink:#08151d;--muted:#3b525f;--line:#a9bec8;--accent:#0a5f68}
 
 *{margin:0;padding:0;box-sizing:border-box}
@@ -37,7 +38,7 @@ main,footer{position:relative;z-index:1}
 header{position:fixed;inset:0 0 auto;z-index:20;height:var(--nav);padding:0 var(--pad);display:flex;align-items:center;gap:28px}
 header::before{content:"";position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;background:linear-gradient(var(--bg) 62%,transparent)}
 header::before{transition:opacity .5s}
-.at-gate header::before{opacity:0}
+.at-gate header::before{opacity:.72}
 .in-flight header::before{opacity:.7}
 .brand{font-family:var(--display);font-weight:800;font-stretch:135%;font-size:16px;letter-spacing:.01em;margin-right:auto;white-space:nowrap}
 .brand span{font-weight:300;font-stretch:80%;margin-left:.45em;transition:font-stretch .6s var(--out)}
@@ -136,24 +137,6 @@ h1 .b{font-weight:850;font-stretch:150%;font-size:8.4vw;margin-left:-.05em}
   .half + .half{border-left:0;border-top:1px solid var(--line)}
 }
 
-/* ---------- Agents Team ---------- */
-.chapter{min-height:100svh;padding:calc(var(--nav) + 6vh) var(--pad) 8vh;display:flex;flex-direction:column;justify-content:space-between;gap:40vh}
-.chapter h2{font-size:clamp(40px,9.2vw,176px);line-height:.9}
-.stage{position:relative}
-.pin{padding:calc(var(--nav) + 12px) var(--pad) 32px;display:flex;flex-direction:column;justify-content:center}
-.js .stage.pinned{height:520svh}
-.js .stage.pinned .pin{position:sticky;top:0;height:100svh}
-.part h3{line-height:1.08}
-.part button{display:block;width:100%;font-family:var(--display);font-size:clamp(25px,min(5.1vw,8.2vh),88px);line-height:1.12;letter-spacing:-.02em;white-space:nowrap;font-weight:300;font-stretch:58%;opacity:.55;transition:font-stretch .9s var(--out),font-weight .9s var(--out),opacity .4s}
-.part button:hover{opacity:1}
-.part .more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .9s var(--out),opacity .4s}
-.part .more ul{overflow:hidden;min-height:0;font-size:clamp(17px,1.5vw,22px);display:flex;flex-wrap:wrap;gap:2px 34px;max-width:900px}
-.part .more li:first-child{padding-top:6px}
-.part .more li{padding:6px 0 14px}
-.part.now button,.stage:not(.pinned) .part button{font-weight:750;font-stretch:104%;opacity:1}
-.part.now .more,.stage:not(.pinned) .part .more{grid-template-rows:1fr;opacity:1}
-@media(max-width:760px){.js .pinned .pin{justify-content:flex-end;padding-bottom:7vh}.part button{font-size:min(8.8vw,5vh,48px)}.part .more ul{flex-direction:column;flex-wrap:nowrap;gap:0}.part .more li{padding:3px 0}.part .more li:last-child{padding-bottom:14px}.part.now button,.stage:not(.pinned) .part button{font-stretch:78%}}
-
 /* ---------- Delivery: words that stretch as they pass ---------- */
 .delivery{padding:22vh 0 26vh;overflow-x:clip}
 .delivery > h2{padding:0 var(--pad);margin-bottom:16vh}
@@ -164,10 +147,10 @@ h1 .b{font-weight:850;font-stretch:150%;font-size:8.4vw;margin-left:-.05em}
 .stepw:nth-child(even){text-align:right}
 .stepw:nth-child(even) p{margin-left:auto}
 
-/* ---------- Asset management ---------- */
-.am-open{min-height:100svh;padding:calc(var(--nav) + 6vh) var(--pad) 8vh;display:flex;flex-direction:column;gap:32px}
-.am-open h2{font-size:clamp(36px,6.4vw,124px);line-height:.94}
-.am-open .lead{color:var(--ink);max-width:62ch}
+/* ---------- Agents Team and Asset Management: opening, then a ledger ---------- */
+.opening{min-height:100svh;padding:calc(var(--nav) + 6vh) var(--pad) 8vh;display:flex;flex-direction:column;gap:32px}
+.opening h2{font-size:clamp(36px,6.4vw,124px);line-height:.94}
+.opening .lead{color:var(--ink);max-width:62ch}
 .ribbon{padding:4vh 0 14vh;overflow-x:clip}
 .ribbon ul{display:flex;gap:.55em;width:max-content;white-space:nowrap;font-family:var(--display);font-weight:800;font-stretch:128%;font-size:clamp(46px,10vw,190px);line-height:1;letter-spacing:-.03em;will-change:transform}
 .ribbon li:nth-child(even){font-weight:200;font-stretch:70%}
@@ -176,12 +159,12 @@ h1 .b{font-weight:850;font-stretch:150%;font-size:8.4vw;margin-left:-.05em}
 .row::before{content:"";position:absolute;left:var(--pad);right:var(--pad);top:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--out)}
 .row.on::before,html:not(.js) .row::before{transform:none}
 .row::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--out)}
-.row h3{font-size:clamp(26px,3.1vw,54px);line-height:1;letter-spacing:-.02em;font-stretch:84%;transition:font-stretch .8s var(--out)}
+.row h3{font-size:clamp(26px,3.1vw,54px);line-height:1;letter-spacing:-.02em;font-stretch:84%;transition:transform .6s var(--out)}
 .row ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 28px;font-size:17px;line-height:1.42}
 @media(hover:hover){
   .row:hover{color:var(--bg)}
   .row:hover::after{transform:none}
-  .row:hover h3{font-stretch:104%}
+  .row:hover h3{transform:translateX(12px)}
 }
 @media(max-width:1000px){.row{grid-template-columns:1fr}}
 @media(max-width:680px){.row ul{grid-template-columns:1fr}}

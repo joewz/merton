@@ -12,7 +12,6 @@ export const state = {
   hero: 0,                       // 0 at the shore, 1 through the gate
   scene: 0,                      // continuous index into `scenes`
   progress: scenes.map(() => 0), // travel through each scene
-  part: 0, inStage: false,       // which section of the Agents Team is lit
   side: 0,                       // hovered practice: -1, 0, 1
   leaving: 0,                    // footer rising over the last scene
   paused: reduced

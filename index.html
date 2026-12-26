@@ -9,10 +9,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b13'/%3E%3Cpath d='M12 48V16h9l11 17 11-17h9v32h-9V31L32 47 21 31v17z' fill='%23e6b450'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="css/site.css">
-<link rel="modulepreload" href="js/main.js">
-<link rel="modulepreload" href="vendor/three.min.js">
+<script>
+// Text starts hidden so it can animate in. If the scripts fail or stall, show everything anyway.
+document.documentElement.classList.add('js');
+(function(){var show=function(){if(!window.siteReady)document.documentElement.classList.remove('js')};addEventListener('error',show,true);addEventListener('unhandledrejection',show);setTimeout(show,6000)})();
+</script>
+<script type="importmap">{"imports":{"./js/brief.js":"./js/brief.js?v=8596eb58ca","./js/field.glsl.js":"./js/field.glsl.js?v=548d7a40d5","./js/field.js":"./js/field.js?v=9d90a282fe","./js/main.js":"./js/main.js?v=80ac4f3318","./js/stage.js":"./js/stage.js?v=b9e3db0a53","./js/state.js":"./js/state.js?v=2d8d0e1fd8","./js/world.glsl.js":"./js/world.glsl.js?v=cade18e6f0","./js/world.js":"./js/world.js?v=0a1595b14b","./vendor/three.min.js":"./vendor/three.min.js?v=840599dbcb"}}</script>
+<link rel="stylesheet" href="css/site.css?v=93ec31ebef">
+<link rel="modulepreload" href="js/main.js?v=80ac4f3318">
+<link rel="modulepreload" href="vendor/three.min.js?v=840599dbcb">
 </head>
 <body>
 <a class="skip" href="#practices">Skip to content</a>
@@ -67,21 +72,19 @@
     </div>
   </section>
 
-  <section id="agents" class="chapter" data-scene="hall" data-theme="ink">
+  <section id="agents" class="opening" data-scene="agents" data-theme="aqua">
     <h2 class="stretch">The Agents Team</h2>
-    <p class="lead rise" style="color:var(--ink)">Specialised agents — researchers, engineers, analysts, writers and reviewers — working as one against your acceptance criteria. Most AI tools hand you starting points; our Agents Team hands you the finished work.</p>
+    <p class="lead rise">Specialised agents — researchers, engineers, analysts, writers and reviewers — working as one against your acceptance criteria. Most AI tools hand you starting points; our Agents Team hands you the finished work.</p>
   </section>
 
-  <section class="stage" data-scene="parts" data-theme="ink" aria-label="What the Agents Team delivers">
-    <div class="pin">
-      <div class="part now"><h3><button type="button">Research &amp; Intelligence</button></h3><div class="more"><ul><li>Market and competitor studies</li><li>Due-diligence briefs</li><li>Source-checked reports</li></ul></div></div>
-      <div class="part"><h3><button type="button">Software &amp; Automation</button></h3><div class="more"><ul><li>Working tools and web apps</li><li>Data pipelines and integrations</li><li>Tested, documented code</li></ul></div></div>
-      <div class="part"><h3><button type="button">Analysis &amp; Models</button></h3><div class="more"><ul><li>Financial and operational models</li><li>Dashboards and forecasts</li><li>Decision-ready analysis</li></ul></div></div>
-      <div class="part"><h3><button type="button">Documents &amp; Content</button></h3><div class="more"><ul><li>Proposals, memos and decks</li><li>Technical documentation</li><li>Publication-ready writing</li></ul></div></div>
-      <div class="part"><h3><button type="button">Operations</button></h3><div class="more"><ul><li>Recurring reporting cycles</li><li>Monitoring and follow-through</li><li>Back-office workflows</li></ul></div></div>
-      <div class="part"><h3><button type="button">Custom Agent Teams</button></h3><div class="more"><ul><li>Multi-agent systems for your stack</li><li>Private deployment options</li><li>Ongoing delivery retainers</li></ul></div></div>
-    </div>
-  </section>
+  <div class="ledger" data-scene="services" data-theme="aqua">
+    <article class="row"><h3>Research &amp; Intelligence</h3><ul><li>Market and competitor studies</li><li>Due-diligence briefs</li><li>Source-checked reports</li></ul></article>
+    <article class="row"><h3>Software &amp; Automation</h3><ul><li>Working tools and web apps</li><li>Data pipelines and integrations</li><li>Tested, documented code</li></ul></article>
+    <article class="row"><h3>Analysis &amp; Models</h3><ul><li>Financial and operational models</li><li>Dashboards and forecasts</li><li>Decision-ready analysis</li></ul></article>
+    <article class="row"><h3>Documents &amp; Content</h3><ul><li>Proposals, memos and decks</li><li>Technical documentation</li><li>Publication-ready writing</li></ul></article>
+    <article class="row"><h3>Operations</h3><ul><li>Recurring reporting cycles</li><li>Monitoring and follow-through</li><li>Back-office workflows</li></ul></article>
+    <article class="row"><h3>Custom Agent Teams</h3><ul><li>Multi-agent systems for your stack</li><li>Private deployment options</li><li>Ongoing delivery retainers</li></ul></article>
+  </div>
 
   <section id="delivery" class="delivery" data-scene="tunnel" data-theme="ink">
     <h2 class="stretch">How delivery works</h2>
@@ -93,7 +96,7 @@
     </ol>
   </section>
 
-  <section id="asset-management" class="am-open" data-scene="terrain" data-theme="gold">
+  <section id="asset-management" class="opening" data-scene="terrain" data-theme="gold">
     <h2 class="stretch">Agent-run investing, human-accountable</h2>
     <p class="lead rise">Our asset management practice puts the Agents Team to work on the investment process: continuous market monitoring, research at machine scale, systematic portfolio operations and disciplined risk oversight — with human decision-makers accountable for every allocation.</p>
   </section>
@@ -185,6 +188,6 @@
   </div>
 </dialog>
 
-<script type="module" src="js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="js/main.js?v=80ac4f3318" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
