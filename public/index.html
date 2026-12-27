@@ -14,8 +14,8 @@
 document.documentElement.classList.add('js');
 (function(){var show=function(){if(!window.siteReady)document.documentElement.classList.remove('js')};addEventListener('error',show,true);addEventListener('unhandledrejection',show);setTimeout(show,6000)})();
 </script>
-<script type="importmap">{"imports":{"./js/brief.js":"./js/brief.js?v=8596eb58ca","./js/field.glsl.js":"./js/field.glsl.js?v=33d3639d49","./js/field.js":"./js/field.js?v=9d90a282fe","./js/main.js":"./js/main.js?v=80ac4f3318","./js/stage.js":"./js/stage.js?v=b9e3db0a53","./js/state.js":"./js/state.js?v=2d8d0e1fd8","./js/world.glsl.js":"./js/world.glsl.js?v=cade18e6f0","./js/world.js":"./js/world.js?v=0a1595b14b","./vendor/three.min.js":"./vendor/three.min.js?v=9c97902a92"}}</script>
-<link rel="stylesheet" href="css/site.css?v=93ec31ebef">
+<script type="importmap">{"imports":{"./js/brief.js":"./js/brief.js?v=0f1e696c4c","./js/field.glsl.js":"./js/field.glsl.js?v=33d3639d49","./js/field.js":"./js/field.js?v=9d90a282fe","./js/main.js":"./js/main.js?v=80ac4f3318","./js/stage.js":"./js/stage.js?v=b9e3db0a53","./js/state.js":"./js/state.js?v=2d8d0e1fd8","./js/world.glsl.js":"./js/world.glsl.js?v=cade18e6f0","./js/world.js":"./js/world.js?v=0a1595b14b","./vendor/three.min.js":"./vendor/three.min.js?v=9c97902a92"}}</script>
+<link rel="stylesheet" href="css/site.css?v=ccecc29e6c">
 <link rel="modulepreload" href="js/main.js?v=80ac4f3318">
 <link rel="modulepreload" href="vendor/three.min.js?v=9c97902a92">
 </head>
@@ -166,7 +166,7 @@ document.documentElement.classList.add('js');
       <h2 id="brief-title">Start a project</h2>
       <p class="lead">Tell us about your business and the work you need delivered. We’ll reply with scope, acceptance criteria and a delivery date.</p>
     </div>
-    <form class="fields" action="https://formsubmit.co/info@mertoninc.ca" method="POST">
+    <form class="fields" action="/api/brief" method="POST">
       <div style="--i:0"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required></div>
       <div style="--i:1"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
       <div style="--i:2"><label for="f-phone">Phone <small>(optional)</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
@@ -174,15 +174,15 @@ document.documentElement.classList.add('js');
       <div class="wide" style="--i:4"><label for="f-website">Business website <small>(optional)</small></label><input id="f-website" name="website" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300"></div>
       <div class="wide" style="--i:5"><label for="f-message">What do you need delivered?</label><textarea id="f-message" name="message" rows="4" maxlength="4000" required></textarea></div>
       <div class="trap" aria-hidden="true"><label for="f-honey">Leave this empty</label><input id="f-honey" name="_honey" tabindex="-1" autocomplete="off"></div>
-      <p class="problem wide" role="alert" hidden>Your message wasn’t sent. Everything you typed is still here. Try again, or <a href="mailto:info@mertoninc.ca">send it from your own email</a>.</p>
+      <p class="problem wide" role="alert" hidden></p>
       <div class="send wide" style="--i:6">
         <button class="btn" type="submit">Send project brief</button>
-        <p>Your details are emailed to Merton Ventures through FormSubmit, a form delivery service.</p>
+        <p>Your details go directly to Merton Ventures and are stored on our hosting provider, Cloudflare.</p>
       </div>
     </form>
     <div class="sent" hidden>
       <h3 tabindex="-1">Brief received.</h3>
-      <p class="lead">Thank you. We’ll reply to <strong class="to"></strong>.</p>
+      <p class="lead">Thank you. We’ll contact you soon.</p>
       <button class="btn" type="button">Back to the site</button>
     </div>
   </div>

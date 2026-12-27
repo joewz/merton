@@ -2,3 +2,4 @@ node_modules/
 .cloudflare/
 .env*
 .DS_Store
+.wrangler/

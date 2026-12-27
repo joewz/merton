@@ -242,7 +242,6 @@ address a:hover{background-size:100% 2px}
 .send p{flex:1 1 240px;font-size:15px;line-height:1.45;color:var(--muted)}
 .btn[disabled]{pointer-events:none;opacity:.7}
 .problem{padding:14px 17px;border-radius:12px;border:1.5px solid var(--accent);font-size:16.5px}
-.problem a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
 [hidden]{display:none!important}
 .sent h3{font-size:clamp(32px,4.4vw,76px);line-height:.96;font-stretch:104%;outline:0}
 .sent .btn{margin-top:34px}

@@ -4,9 +4,12 @@
   "type": "module",
   "scripts": {
     "stamp": "python3 tools/stamp.py",
-    "deploy": "python3 tools/stamp.py --check && cf deploy public"
+    "dev": "cf d1 migrations apply 2a4e5dcf-ce8e-4d9f-9eee-56678113c787 --dir worker/migrations --local && cf dev",
+    "deploy": "python3 tools/stamp.py --check && cf deploy",
+    "briefs": "cf d1 query 2a4e5dcf-ce8e-4d9f-9eee-56678113c787 --sql \"SELECT created_at, name, email, phone, business, website, message, notified_at, last_error FROM briefs ORDER BY created_at DESC LIMIT 50\""
   },
   "devDependencies": {
-    "cf": "1.4.0"
+    "cf": "1.4.0",
+    "wrangler": "4.177.0"
   }
 }
